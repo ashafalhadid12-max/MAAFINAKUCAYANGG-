@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maafin Aku Ya ❤️</title>
+
+<style>
+    body{
+        margin:0;
+        overflow:hidden;
+        font-family:Arial, sans-serif;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        text-align:center;
+    }
+
+    .box{
+        background:white;
+        padding:40px;
+        border-radius:25px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        position:relative;
+        z-index:10;
+    }
+
+    h1{
+        color:#ff4d6d;
+    }
+
+    button{
+        padding:15px 30px;
+        margin:10px;
+        border:none;
+        border-radius:30px;
+        font-size:18px;
+        cursor:pointer;
+    }
+
+    #yes{
+        background:#ff4d6d;
+        color:white;
+    }
+
+    #no{
+        background:#ccc;
+    }
+
+    #loveMessage{
+        display:none;
+        color:white;
+        font-size:45px;
+        font-weight:bold;
+        animation:zoom 1s infinite alternate;
+        position:absolute;
+        z-index:20;
+    }
+
+    @keyframes zoom{
+        from{transform:scale(1);}
+        to{transform:scale(1.15);}
+    }
+
+    .heart{
+        position:absolute;
+        color:red;
+        font-size:30px;
+        animation:fall 5s linear infinite;
+    }
+
+    @keyframes fall{
+        from{
+            transform:translateY(-100px);
+            opacity:1;
+        }
+        to{
+            transform:translateY(100vh);
+            opacity:0;
+        }
+    }
+
+    .firework{
+        position:absolute;
+        width:10px;
+        height:10px;
+        border-radius:50%;
+        background:white;
+        animation:boom 1s linear forwards;
+    }
+
+    @keyframes boom{
+        from{
+            transform:scale(1);
+            opacity:1;
+        }
+        to{
+            transform:scale(15);
+            opacity:0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="box" id="card">
+    <h1>🥺 Maafin Aku Ya Sayang 🥺</h1>
+    <p>
+        Aku tahu aku salah dan bikin kamu bete trus sedih maaf cayangg.<br>
+        Aku bener-bener minta maaf cayanggg kuu dan akuu ga akan ulangin kesalahan aku lagi, ga akan buat kamu bete ketika kami lagi happy. ❤️
+    </p>
+
+    <button id="yes">Maafin ❤️</button>
+    <button id="no">Engga 😝</button>
+</div>
+
+<div id="loveMessage">
+    ❤️ I LOVE YOU ❤️ <br>
+    AKU SAYANG KAMU MAACII UDH MAAFIN AKUU CAYANGG 🥰
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const message = document.getElementById("loveMessage");
+
+// Tombol engga kabur
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+// Klik maafin
+yesBtn.addEventListener("click", () => {
+    card.style.display = "none";
+    message.style.display = "block";
+
+    // Love berjatuhan
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (20 + Math.random() * 40) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 200);
+
+    // Efek kembang api
+    setInterval(() => {
+        const fire = document.createElement("div");
+        fire.classList.add("firework");
+        fire.style.left = Math.random() * window.innerWidth + "px";
+        fire.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(fire);
+
+        setTimeout(() => {
+            fire.remove();
+        }, 1000);
+    }, 300);
+});
+</script>
+
+</body>
+</html>
